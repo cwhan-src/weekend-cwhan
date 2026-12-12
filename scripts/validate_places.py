@@ -1,11 +1,16 @@
 """data/places.json 형식 검사. 문제가 있으면 목록을 출력하고 종료 코드 1."""
 import json
 import sys
+import urllib.parse
+import urllib.request
 from collections import Counter
 from pathlib import Path
+from xml.etree import ElementTree
 
 path = Path(sys.argv[1] if len(sys.argv) > 1 else "data/places.json")
-FIELDS = {"region", "name", "desc", "kind", "source"}
+TEXT_FIELDS = {"region", "name", "desc", "kind", "source", "image"}
+FIELDS = TEXT_FIELDS | {"indoor"}
+ROOT = path.resolve().parent.parent
 errors = []
 
 try:
@@ -18,16 +23,49 @@ places = data.get("places")
 if not isinstance(regions, list) or not isinstance(places, list):
     sys.exit("regions 와 places 는 목록이어야 함")
 
+MAGIC = (b"\x89PNG", b"\xff\xd8\xff", b"GIF8", b"RIFF")
+
+
+def image_error(src):
+    """이미지로 열리면 None, 아니면 이유."""
+    try:
+        if src.startswith(("http://", "https://")):
+            url = urllib.parse.quote(src, safe=":/?&=%#+,;@()!~*'")
+            req = urllib.request.Request(url, headers={"User-Agent": "places-check/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as res:
+                kind = res.headers.get_content_type()
+                if not kind.startswith("image/"):
+                    return f"이미지가 아님 (Content-Type {kind})"
+                body = res.read(10_000_000)
+        else:
+            file = (ROOT / src).resolve()
+            if not file.is_relative_to(ROOT) or src.startswith("/"):
+                return "저장소 안의 상대 경로여야 함"
+            body = file.read_bytes()
+        if body.startswith(MAGIC):
+            return None
+        if ElementTree.fromstring(body).tag.endswith("svg"):
+            return None
+        return "이미지 내용이 아님"
+    except Exception as e:  # 열기 실패 사유를 그대로 보고
+        return f"열리지 않음 ({type(e).__name__}: {e})"
+
+
 for i, p in enumerate(places, 1):
     label = f"places[{i}] {p.get('name', '?')}"
     if set(p) != FIELDS:
-        errors.append(f"{label}: 필드가 {sorted(FIELDS)} 와 다름")
+        errors.append(f"{label}: 없는 필드 {sorted(FIELDS - set(p))}, 모르는 필드 {sorted(set(p) - FIELDS)}")
         continue
-    if p["region"] not in regions:
-        errors.append(f"{label}: region '{p['region']}' 이 regions 에 없음")
-    if not all(isinstance(p[k], str) and p[k].strip() for k in FIELDS):
+    if not all(isinstance(p[k], str) and p[k].strip() for k in TEXT_FIELDS):
         errors.append(f"{label}: 빈 값이 있음")
         continue
+    if not isinstance(p["indoor"], bool):
+        errors.append(f"{label}: indoor 는 true 또는 false 여야 함")
+    reason = image_error(p["image"])
+    if reason:
+        errors.append(f"{label}: image {p['image']} - {reason}")
+    if p["region"] not in regions:
+        errors.append(f"{label}: region '{p['region']}' 이 regions 에 없음")
     if len(p["desc"]) > 30:
         errors.append(f"{label}: desc {len(p['desc'])}자 (30자 이내)")
     if " " in p["kind"]:
