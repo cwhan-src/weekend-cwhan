@@ -19,7 +19,7 @@ header {
 }
 h1 { margin: 0 0 8px; font-size: 2rem; }
 .intro { margin: 0; font-size: 1.05rem; opacity: .95; }
-main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
 .regions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .regions button {
   font: inherit;
@@ -35,12 +35,32 @@ main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
 .regions button:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
 .filters { margin-top: 10px; }
 .status { text-align: center; color: #4a5568; margin: 20px 0; }
+.layout { display: grid; gap: 16px; }
+.layout > * { min-width: 0; }
+#map { height: 300px; border-radius: 10px; z-index: 0; }
+.map-note, footer { font-size: .8rem; color: #4a5568; }
+.map-note { margin: 6px 0 0; }
+footer { text-align: center; padding: 0 16px 24px; }
+@media (min-width: 800px) {
+  .layout { grid-template-columns: 1fr 1fr; align-items: start; }
+  .map-wrap { order: 2; position: sticky; top: 16px; }
+  #map { height: 70vh; }
+}
+.regions small { margin-left: 6px; opacity: .85; }
+.pin { display: flex; align-items: center; justify-content: center; background: var(--primary); color: #fff; border: 2px solid #fff; border-radius: 50%; font-weight: 700; }
+.card-head { display: flex; align-items: center; gap: 8px; }
+.num { display: inline-flex; flex: none; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 50%; background: var(--primary); color: #fff; font-size: .85rem; }
+.card-head h2 { margin: 0; }
+.card-head + div { margin: 8px 0 0; }
+.kind { margin-right: 6px; }
+.card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.map-btn { font: inherit; font-size: .85rem; padding: 6px 12px; border: 1px solid var(--primary); border-radius: 999px; background: #fff; color: var(--primary-dark); cursor: pointer; }
 .cards {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 16px;
 }
 .card {
