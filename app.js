@@ -2,7 +2,11 @@ const regionsEl = document.getElementById("regions");
 const statusEl = document.getElementById("status");
 const cardsEl = document.getElementById("cards");
 
+const indoorEl = document.getElementById("indoor-toggle");
+
 let data = { regions: [], places: [] };
+let current = null;
+let indoorOnly = false;
 
 function el(tag, text, cls) {
   const e = document.createElement(tag);
@@ -37,13 +41,18 @@ function photo(p) {
 }
 
 function show(region) {
+  current = region;
   for (const b of regionsEl.children) {
     b.setAttribute("aria-pressed", String(b.textContent === region));
   }
-  const list = data.places.filter((p) => p.region === region);
+  const list = data.places.filter(
+    (p) => p.region === region && (!indoorOnly || p.indoor === true)
+  );
   cardsEl.replaceChildren();
   if (list.length === 0) {
-    statusEl.textContent = `${region} 장소는 준비 중이에요.`;
+    statusEl.textContent = indoorOnly
+      ? `${region}에는 아직 실내 장소가 없어요.`
+      : `${region} 장소는 준비 중이에요.`;
     return;
   }
   statusEl.textContent = `${region}에서 갈 만한 곳 ${list.length}곳`;
@@ -78,5 +87,11 @@ async function init() {
     regionsEl.append(b);
   }
 }
+
+indoorEl.addEventListener("click", () => {
+  indoorOnly = !indoorOnly;
+  indoorEl.setAttribute("aria-pressed", String(indoorOnly));
+  if (current) show(current);
+});
 
 init();
