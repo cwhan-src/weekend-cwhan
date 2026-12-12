@@ -1,6 +1,8 @@
 """data/places.json 형식 검사. 문제가 있으면 목록을 출력하고 종료 코드 1."""
 import json
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -26,13 +28,24 @@ if not isinstance(regions, list) or not isinstance(places, list):
 MAGIC = (b"\x89PNG", b"\xff\xd8\xff", b"GIF8", b"RIFF")
 
 
+def fetch(req):
+    """이미지 서버가 429(요청 과다)를 주면 기다렸다 다시 시도."""
+    for attempt in range(4):
+        try:
+            return urllib.request.urlopen(req, timeout=15)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 3:
+                raise
+            time.sleep(min(int(e.headers.get("Retry-After") or 10), 60))
+
+
 def image_error(src):
     """이미지로 열리면 None, 아니면 이유."""
     try:
         if src.startswith(("http://", "https://")):
             url = urllib.parse.quote(src, safe=":/?&=%#+,;@()!~*'")
-            req = urllib.request.Request(url, headers={"User-Agent": "places-check/1.0"})
-            with urllib.request.urlopen(req, timeout=15) as res:
+            req = urllib.request.Request(url, headers={"User-Agent": "places-check/1.0 (+https://github.com/cwhan-src/weekend-cwhan)"})
+            with fetch(req) as res:
                 kind = res.headers.get_content_type()
                 if not kind.startswith("image/"):
                     return f"이미지가 아님 (Content-Type {kind})"
