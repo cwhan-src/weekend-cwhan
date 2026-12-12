@@ -11,6 +11,31 @@ function el(tag, text, cls) {
   return e;
 }
 
+// 위키미디어 공용 사진은 파일 페이지에 저작자·라이선스가 있다.
+function creditUrl(src) {
+  const parts = src.split("/");
+  const name = src.includes("/thumb/") ? parts.at(-2) : parts.at(-1);
+  return `https://commons.wikimedia.org/wiki/File:${name}`;
+}
+
+function photo(p) {
+  const fig = el("figure");
+  const img = el("img");
+  img.src = p.image;
+  img.alt = `${p.name} 사진`;
+  img.loading = "lazy";
+  img.addEventListener("error", () => fig.remove());
+  fig.append(img);
+  if (p.image.includes("wikimedia.org/")) {
+    const a = el("a", "사진 출처");
+    a.href = creditUrl(p.image);
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    fig.append(a);
+  }
+  return fig;
+}
+
 function show(region) {
   for (const b of regionsEl.children) {
     b.setAttribute("aria-pressed", String(b.textContent === region));
@@ -30,6 +55,7 @@ function show(region) {
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     li.append(a);
+    if (p.image) li.prepend(photo(p));
     cardsEl.append(li);
   }
 }

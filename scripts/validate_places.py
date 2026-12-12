@@ -20,9 +20,11 @@ if not isinstance(regions, list) or not isinstance(places, list):
 
 for i, p in enumerate(places, 1):
     label = f"places[{i}] {p.get('name', '?')}"
-    if set(p) != FIELDS:
+    if set(p) - {"image"} != FIELDS:
         errors.append(f"{label}: 필드가 {sorted(FIELDS)} 와 다름")
         continue
+    if "image" in p and not (isinstance(p["image"], str) and p["image"].strip()):
+        errors.append(f"{label}: image 가 비어 있음")
     if p["region"] not in regions:
         errors.append(f"{label}: region '{p['region']}' 이 regions 에 없음")
     if not all(isinstance(p[k], str) and p[k].strip() for k in FIELDS):
