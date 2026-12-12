@@ -31,7 +31,12 @@ function photo(p) {
   img.src = p.image;
   img.alt = `${p.name} 사진`;
   img.loading = "lazy";
-  img.addEventListener("error", () => fig.remove());
+  // 사진을 못 불러와도 종류 표시는 남긴다.
+  img.addEventListener("error", () => {
+    img.remove();
+    fig.querySelector("a")?.remove();
+    fig.classList.add("no-photo");
+  });
   fig.append(img);
   if (p.image.includes("wikimedia.org/")) {
     fig.append(link(`사진: ${p.credit}`, creditUrl(p.image)));
@@ -63,6 +68,14 @@ function initMap() {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
   pins = L.layerGroup().addTo(map);
+
+  const sizeBtn = document.getElementById("map-size");
+  sizeBtn.addEventListener("click", () => {
+    const big = document.getElementById("map").classList.toggle("big");
+    sizeBtn.setAttribute("aria-expanded", String(big));
+    sizeBtn.textContent = big ? "지도 작게 보기" : "지도 크게 보기";
+    map.invalidateSize();
+  });
 }
 
 // 지역을 고르기 전에는 모든 장소를 점으로, 고른 뒤에는 카드 번호 핀으로 보여 준다.
@@ -138,7 +151,7 @@ function render() {
     const li = el("li", "", "card");
     const head = el("div", "", "card-head");
     head.append(el("span", String(i + 1), "num"), el("h2", p.name));
-    const tags = el("div");
+    const tags = el("div", "", "tags");
     tags.append(el("span", p.kind, "kind"));
     if (p.indoor) tags.append(el("span", "실내", "kind"));
     const foot = el("div", "", "card-foot");
@@ -149,8 +162,9 @@ function render() {
       foot.append(btn);
     }
     foot.append(link(`출처 · ${new URL(p.source).hostname}`, p.source));
-    li.append(head, tags, el("p", p.desc), foot);
-    if (p.image) li.prepend(photo(p));
+    const fig = photo(p);
+    fig.append(tags);
+    li.append(fig, head, el("p", p.desc), foot);
     cardsEl.append(li);
   });
 }
