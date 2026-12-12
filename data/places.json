@@ -14,6 +14,11 @@
     {"region": "용인", "name": "에버랜드", "desc": "국내 최대 규모의 테마파크", "kind": "테마파크", "source": "https://viva100.com/article/20261022501307"},
     {"region": "용인", "name": "한국민속촌", "desc": "조선시대 가옥과 생활문화를 체험", "kind": "민속촌", "source": "https://viva100.com/article/20261022501307"},
     {"region": "용인", "name": "호암미술관", "desc": "한옥 본관과 전통정원 희원의 미술관", "kind": "미술관", "source": "https://viva100.com/article/20261022501307"},
-    {"region": "용인", "name": "한택식물원", "desc": "20만 평 규모의 테마식물원", "kind": "식물원", "source": "https://v.daum.net/v/ZopPvlWAEI"}
+    {"region": "용인", "name": "한택식물원", "desc": "20만 평 규모의 테마식물원", "kind": "식물원", "source": "https://v.daum.net/v/ZopPvlWAEI"},
+    {"region": "제주도", "name": "한라산", "desc": "남한에서 가장 높은 산, 정상에 백록담", "kind": "산", "source": "https://www.segye.com/newsView/20240607505564"},
+    {"region": "제주도", "name": "성산일출봉", "desc": "바다에서 솟은 화산, 해돋이 명소", "kind": "오름", "source": "https://www.segye.com/newsView/20240607505564"},
+    {"region": "제주도", "name": "만장굴", "desc": "화산이 만든 거대한 용암동굴", "kind": "동굴", "source": "https://www.jeju.com/blog/itinerary-jeju-first-visit-three-day"},
+    {"region": "제주도", "name": "협재해변", "desc": "제주 서쪽의 대표 해변", "kind": "바다", "source": "https://viva100.com/article/20260504500522"},
+    {"region": "제주도", "name": "섭지코지", "desc": "바다로 뻗은 해안 산책 명소", "kind": "해안", "source": "https://www.jeju.com/blog/spots-jeju-attractions-by-region"}
   ]
 }
