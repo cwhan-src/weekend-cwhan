@@ -20,13 +20,14 @@
   </header>
   <main>
     <div id="regions" class="regions" role="group" aria-label="지역 선택"></div>
-    <div class="regions filters">
-      <button id="indoor-toggle" type="button" aria-pressed="false">실내만</button>
+    <div class="filters">
+      <button id="indoor-toggle" type="button" aria-pressed="false">☂ 실내만</button>
     </div>
     <p id="status" class="status" role="status">지역을 골라 보세요.</p>
     <div class="layout">
       <section id="map-wrap" class="map-wrap" aria-label="지도">
         <div id="map"></div>
+        <button id="map-size" type="button" aria-expanded="false">지도 크게 보기</button>
         <p class="map-note">핀 번호는 카드 번호와 같아요. 위치는 대략적인 위치예요.</p>
       </section>
       <ul id="cards" class="cards"></ul>

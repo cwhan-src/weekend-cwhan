@@ -14,16 +14,17 @@ body {
 header {
   background: var(--primary);
   color: #fff;
-  padding: 32px 20px;
+  padding: 16px 16px 14px;
   text-align: center;
 }
-h1 { margin: 0 0 8px; font-size: 2rem; }
-.intro { margin: 0; font-size: 1.05rem; opacity: .95; }
-main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
-.regions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+h1 { margin: 0 0 2px; font-size: 1.4rem; }
+.intro { margin: 0; font-size: .9rem; opacity: .95; }
+main { max-width: 1100px; margin: 0 auto; padding: 12px 16px 48px; }
+.regions { display: flex; gap: 8px; overflow-x: auto; padding: 4px; scrollbar-width: thin; justify-content: safe center; }
+.regions button { flex: none; white-space: nowrap; }
 .regions button {
   font: inherit;
-  padding: 10px 20px;
+  padding: 8px 14px;
   border: 2px solid var(--primary);
   border-radius: 999px;
   background: #fff;
@@ -33,11 +34,15 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
 .regions button:hover { background: var(--primary-soft); }
 .regions button[aria-pressed="true"] { background: var(--primary); color: #fff; }
 .regions button:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
-.filters { margin-top: 10px; }
-.status { text-align: center; color: #4a5568; margin: 20px 0; }
+.filters { display: flex; justify-content: flex-end; margin-top: 6px; }
+.filters button, #map-size { font: inherit; font-size: .85rem; padding: 6px 12px; border: 1px solid var(--primary); border-radius: 999px; background: #fff; color: var(--primary-dark); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+.status { text-align: center; color: #4a5568; margin: 8px 0 12px; }
 .layout { display: grid; gap: 16px; }
 .layout > * { min-width: 0; }
-#map { height: 300px; border-radius: 10px; z-index: 0; }
+#map { height: 180px; border-radius: 10px; z-index: 0; }
+#map.big { height: 60vh; }
+#map-size { margin-top: 8px; }
 .map-note, footer { font-size: .8rem; color: #4a5568; }
 .map-note { margin: 6px 0 0; }
 footer { text-align: center; padding: 0 16px 24px; }
@@ -45,13 +50,13 @@ footer { text-align: center; padding: 0 16px 24px; }
   .layout { grid-template-columns: 1fr 1fr; align-items: start; }
   .map-wrap { order: 2; position: sticky; top: 16px; }
   #map { height: 70vh; }
+  #map-size { display: none; }
 }
 .regions small { margin-left: 6px; opacity: .85; }
 .pin { display: flex; align-items: center; justify-content: center; background: var(--primary); color: #fff; border: 2px solid #fff; border-radius: 50%; font-weight: 700; }
 .card-head { display: flex; align-items: center; gap: 8px; }
 .num { display: inline-flex; flex: none; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 50%; background: var(--primary); color: #fff; font-size: .85rem; }
 .card-head h2 { margin: 0; }
-.card-head + div { margin: 8px 0 0; }
 .kind { margin-right: 6px; }
 .card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .map-btn { font: inherit; font-size: .85rem; padding: 6px 12px; border: 1px solid var(--primary); border-radius: 999px; background: #fff; color: var(--primary-dark); cursor: pointer; }
@@ -70,9 +75,12 @@ footer { text-align: center; padding: 0 16px 24px; }
   border-radius: 10px;
   padding: 18px;
 }
-.card figure { margin: 0 0 12px; }
+.card figure { position: relative; margin: 0 0 12px; }
+.card figure.no-photo { min-height: 34px; }
+.tags { position: absolute; top: 8px; left: 8px; }
+.tags .kind { margin: 0 4px 0 0; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
 .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
-.card figure a { font-size: .75rem; }
+.card figure a { position: absolute; right: 0; bottom: 0; max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 8px; border-radius: 6px 0 6px 0; background: rgba(0,0,0,.6); color: #fff; font-size: .7rem; text-decoration: none; }
 .card h2 { margin: 0 0 8px; font-size: 1.15rem; }
 .kind {
   display: inline-block;
