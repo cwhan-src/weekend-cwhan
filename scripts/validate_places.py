@@ -10,8 +10,8 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 path = Path(sys.argv[1] if len(sys.argv) > 1 else "data/places.json")
-TEXT_FIELDS = {"region", "name", "desc", "kind", "source", "image"}
-FIELDS = TEXT_FIELDS | {"indoor"}
+TEXT_FIELDS = {"region", "name", "desc", "kind", "source", "image", "credit"}
+FIELDS = TEXT_FIELDS | {"indoor", "lat", "lng"}
 ROOT = path.resolve().parent.parent
 errors = []
 
@@ -74,6 +74,9 @@ for i, p in enumerate(places, 1):
         continue
     if not isinstance(p["indoor"], bool):
         errors.append(f"{label}: indoor 는 true 또는 false 여야 함")
+    for key, low, high in (("lat", 33, 39), ("lng", 124, 132)):
+        if type(p[key]) not in (int, float) or not low <= p[key] <= high:
+            errors.append(f"{label}: {key} 는 {low}~{high} 사이 숫자여야 함")
     reason = image_error(p["image"])
     if reason:
         errors.append(f"{label}: image {p['image']} - {reason}")
